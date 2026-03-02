@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Generate strong, customizable passwords instantly. Choose length and character types, then copy with one click.">
+    <title>Password Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <h1 class="title">🔐 Password Generator</h1>
+
+        <!-- Password Output -->
+        <div class="card password-card">
+            <div class="password-row">
+                <input type="text" id="passwordOutput" class="password-field" readonly value="Click Generate"
+                    aria-label="Generated password">
+                <button id="copyBtn" class="icon-btn" title="Copy" aria-label="Copy password">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                </button>
+            </div>
+            <div class="strength-row">
+                <div class="strength-track">
+                    <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <span class="strength-text" id="strengthText">—</span>
+            </div>
+        </div>
+
+        <!-- Settings -->
+        <div class="card">
+            <div class="setting">
+                <div class="setting-header">
+                    <label for="lengthSlider">Length</label>
+                    <span class="badge" id="lengthValue">16</span>
+                </div>
+                <input type="range" id="lengthSlider" min="4" max="64" value="16">
+            </div>
+
+            <div class="setting">
+                <p class="setting-label">Include</p>
+                <div class="toggles">
+                    <label class="toggle" for="optUpper">
+                        <input type="checkbox" id="optUpper" checked>
+                        <span class="toggle-label">A–Z</span>
+                    </label>
+                    <label class="toggle" for="optLower">
+                        <input type="checkbox" id="optLower" checked>
+                        <span class="toggle-label">a–z</span>
+                    </label>
+                    <label class="toggle" for="optNumbers">
+                        <input type="checkbox" id="optNumbers" checked>
+                        <span class="toggle-label">0–9</span>
+                    </label>
+                    <label class="toggle" for="optSymbols">
+                        <input type="checkbox" id="optSymbols" checked>
+                        <span class="toggle-label">!@#</span>
+                    </label>
+                </div>
+            </div>
+
+            <button id="generateBtn" class="btn-generate">Generate Password</button>
+        </div>
+
+        <p class="footer">Passwords are generated locally — nothing leaves your browser.</p>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
